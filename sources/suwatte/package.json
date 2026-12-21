@@ -1,0 +1,28 @@
+{
+  "name": "@archettu/suwatte-sources",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MangaDex for Suwatte",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.test.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build": "suwatte build && node scripts/verify-bundle.cjs",
+    "serve": "suwatte serve",
+    "smoke": "tsx scripts/smoke.ts",
+    "smoke:browse": "tsx scripts/smoke-browse.ts"
+  },
+  "suwatte": {
+    "listName": "Soopey MangaDex"
+  },
+  "dependencies": {
+    "@archettu/mangadex": "0.1.0",
+    "@archettu/manga-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@suwatte/toolchain": "1.0.0"
+  }
+}

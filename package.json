@@ -1,0 +1,25 @@
+{
+  "name": "suwatte-mangadex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal manga sources for Suwatte, Venera and Tachimanga",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "sources/*"
+  ],
+  "scripts": {
+    "build:protocols": "npm run build -w @archettu/manga-core -w @archettu/mangadex",
+    "check": "npm run build:protocols && npm run check -w @archettu/suwatte-sources",
+    "test": "npm run build:protocols && npm run test -w @archettu/suwatte-sources",
+    "build": "npm run build:protocols && npm run build -w @archettu/suwatte-sources"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
